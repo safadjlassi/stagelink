@@ -1,0 +1,3 @@
+CREATE DATABASE user_db;
+CREATE DATABASE offer_db;
+CREATE DATABASE application_db;

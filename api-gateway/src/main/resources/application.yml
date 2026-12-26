@@ -1,0 +1,70 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: ${SPRING_CONFIG_IMPORT:optional:configserver:http://localhost:8888}
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "*"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - PATCH
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders: "*"
+          routes:
+            - id: user-service-auth
+              uri: lb://ms-user-service
+              predicates:
+                - Path=/auth/**,/users/**,/companies/**
+
+            - id: offer-service
+              uri: lb://ms-offer-service
+              predicates:
+                - Path=/offers/**
+
+            - id: application-service
+              uri: lb://ms-application-service
+              predicates:
+                - Path=/applications/**
+
+            - id: matching-notification-service
+              uri: lb://ms-matching-notification-service
+              predicates:
+                - Path=/matching/**,/notifications/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET:StageLinkSuperSecretKeyForJwtSigning2026MustBeAtLeast256BitsLong!}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: ${MANAGEMENT_ZIPKIN_TRACING_ENDPOINT:http://localhost:9411/api/v2/spans}

@@ -1,0 +1,23 @@
+jwt:
+  secret: StageLinkSuperSecretKeyForJwtSigning2026MustBeAtLeast256BitsLong!
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      offerServiceCB:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+  timelimiter:
+    instances:
+      offerServiceCB:
+        timeoutDuration: 2s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
