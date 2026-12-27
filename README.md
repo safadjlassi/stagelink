@@ -29,7 +29,7 @@ StageLink est une plateforme centralisée mettant en relation **étudiants**, **
 | **ms-matching-notification-service** | Python / FastAPI | `8084` | Gestion CV simplifié, calcul du score de compatibilité, consommateur Kafka idempotent (`eventId`), notifications et compteurs globaux |
 | **Apache Kafka** | Kafka | `9092` | Broker de messagerie asynchrone (topic `application-events`) |
 | **Prometheus** | Prometheus | `9090` | Collecte des métriques exposées sur `/actuator/prometheus` |
-| **Zipkin** | Zipkin | `9411` | Traçage distribué des requêtes via `traceId` |
+
 
 > **Note d'implémentation :** Pour simplifier le déploiement Docker Compose, les modules *CV & Matching* et *Notifications & Analytics* décrits dans le dossier d'architecture Phase 1 ont été regroupés dans un seul service FastAPI (`ms-matching-notification-service`, port `8084`), tout en conservant les mêmes endpoints et le même découplage asynchrone via Kafka.
 
